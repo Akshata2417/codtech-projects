@@ -1,0 +1,39 @@
+.chat-container {
+  max-width: 400px;
+  margin: auto;
+  margin-top: 40px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.chat-box {
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.chat-message {
+  background: #e1f5fe;
+  padding: 6px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+
+.input-area {
+  display: flex;
+}
+
+input {
+  flex: 1;
+  padding: 6px;
+}
+
+button {
+  padding: 6px 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+}
