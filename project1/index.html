@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            background: #eee;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #ddd;
+        }
+
+        .correct {
+            background-color: #b6fcb6;
+        }
+
+        .wrong {
+            background-color: #ffb6b6;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 12px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2 id="question">Question here</h2>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+    <p id="score"></p>
+</div>
+
+<script>
+const quizData = [
+    {
+        question: "What does HTML stand for?",
+        options: [
+            "Hyper Text Markup Language",
+            "High Text Machine Language",
+            "Hyperlinks Text Mark Language",
+            "Hyper Tool Multi Language"
+        ],
+        answer: 0
+    },
+    {
+        question: "Which language is used for styling web pages?",
+        options: ["HTML", "CSS", "JavaScript", "Python"],
+        answer: 1
+    },
+    {
+        question: "Which language is used to make web pages interactive?",
+        options: ["HTML", "CSS", "Java", "JavaScript"],
+        answer: 3
+    },
+    {
+        question: "Which of the following is a JavaScript framework?",
+        options: ["React", "Laravel", "Django", "Flask"],
+        answer: 0
+    },
+    {
+        question: "Which symbol is used for single-line comments in JavaScript?",
+        options: ["<!-- -->", "/* */", "//", "#"],
+        answer: 2
+    },
+    {
+        question: "Which HTML tag is used to insert JavaScript?",
+        options: ["<js>", "<javascript>", "<script>", "<code>"],
+        answer: 2
+    },
+    {
+        question: "What is the correct extension for JavaScript files?",
+        options: [".java", ".js", ".javascript", ".html"],
+        answer: 1
+    },
+    {
+        question: "Which method is used to display an alert box in JavaScript?",
+        options: ["msg()", "alert()", "prompt()", "display()"],
+        answer: 1
+    },
+    {
+        question: "Which HTML tag is used to create a button?",
+        options: ["<input>", "<btn>", "<button>", "<click>"],
+        answer: 2
+    },
+    {
+        question: "Which keyword is used to declare a variable in JavaScript?",
+        options: ["var", "int", "string", "float"],
+        answer: 0
+    }
+];
+
+
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const q = quizData[currentQuestion];
+        document.getElementById("question").innerText = q.question;
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+
+        q.options.forEach((option, index) => {
+            const div = document.createElement("div");
+            div.className = "option";
+            div.innerText = option;
+            div.onclick = () => checkAnswer(div, index);
+            optionsDiv.appendChild(div);
+        });
+    }
+
+    function checkAnswer(selected, index) {
+        const correctAnswer = quizData[currentQuestion].answer;
+        const options = document.querySelectorAll(".option");
+
+        options.forEach(option => option.onclick = null);
+
+        if (index === correctAnswer) {
+            selected.classList.add("correct");
+            score++;
+        } else {
+            selected.classList.add("wrong");
+            options[correctAnswer].classList.add("correct");
+        }
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+            loadQuestion();
+        } else {
+            document.querySelector(".quiz-container").innerHTML =
+                `<h2>Quiz Completed!</h2>
+                 <p>Your Score: ${score} / ${quizData.length}</p>`;
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
